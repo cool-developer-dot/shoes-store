@@ -5,13 +5,6 @@
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -23,4 +16,684 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Responsive Utilities */
+.container-responsive {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-responsive {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .container-responsive {
+    padding: 0 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-responsive {
+    padding: 0 2.5rem;
+  }
+}
+
+/* Mobile-First Responsive Grid */
+.grid-responsive {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(1, 1fr);
+}
+
+@media (min-width: 480px) {
+  .grid-responsive {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .grid-responsive {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-responsive {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .grid-responsive {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Responsive Typography */
+.text-responsive-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.text-responsive-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.text-responsive-base {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.text-responsive-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.text-responsive-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.text-responsive-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.text-responsive-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+
+.text-responsive-4xl {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+
+.text-responsive-5xl {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .text-responsive-xs {
+    font-size: 0.875rem;
+  }
+  
+  .text-responsive-sm {
+    font-size: 1rem;
+  }
+  
+  .text-responsive-base {
+    font-size: 1.125rem;
+  }
+  
+  .text-responsive-lg {
+    font-size: 1.25rem;
+  }
+  
+  .text-responsive-xl {
+    font-size: 1.5rem;
+  }
+  
+  .text-responsive-2xl {
+    font-size: 1.875rem;
+  }
+  
+  .text-responsive-3xl {
+    font-size: 2.25rem;
+  }
+  
+  .text-responsive-4xl {
+    font-size: 3rem;
+  }
+  
+  .text-responsive-5xl {
+    font-size: 3.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .text-responsive-4xl {
+    font-size: 3.75rem;
+  }
+  
+  .text-responsive-5xl {
+    font-size: 4.5rem;
+  }
+}
+
+/* Responsive Spacing */
+.space-responsive-xs { gap: 0.5rem; }
+.space-responsive-sm { gap: 0.75rem; }
+.space-responsive-md { gap: 1rem; }
+.space-responsive-lg { gap: 1.5rem; }
+.space-responsive-xl { gap: 2rem; }
+
+@media (min-width: 768px) {
+  .space-responsive-xs { gap: 0.75rem; }
+  .space-responsive-sm { gap: 1rem; }
+  .space-responsive-md { gap: 1.5rem; }
+  .space-responsive-lg { gap: 2rem; }
+  .space-responsive-xl { gap: 3rem; }
+}
+
+/* Responsive Padding */
+.p-responsive-xs { padding: 0.5rem; }
+.p-responsive-sm { padding: 0.75rem; }
+.p-responsive-md { padding: 1rem; }
+.p-responsive-lg { padding: 1.5rem; }
+.p-responsive-xl { padding: 2rem; }
+
+@media (min-width: 768px) {
+  .p-responsive-xs { padding: 0.75rem; }
+  .p-responsive-sm { padding: 1rem; }
+  .p-responsive-md { padding: 1.5rem; }
+  .p-responsive-lg { padding: 2rem; }
+  .p-responsive-xl { padding: 3rem; }
+}
+
+/* Responsive Margin */
+.m-responsive-xs { margin: 0.5rem; }
+.m-responsive-sm { margin: 0.75rem; }
+.m-responsive-md { margin: 1rem; }
+.m-responsive-lg { margin: 1.5rem; }
+.m-responsive-xl { margin: 2rem; }
+
+@media (min-width: 768px) {
+  .m-responsive-xs { margin: 0.75rem; }
+  .m-responsive-sm { margin: 1rem; }
+  .m-responsive-md { margin: 1.5rem; }
+  .m-responsive-lg { margin: 2rem; }
+  .m-responsive-xl { margin: 3rem; }
+}
+
+/* Touch-friendly buttons for mobile */
+.btn-touch-friendly {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.75rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .btn-touch-friendly {
+    min-height: 40px;
+    min-width: 40px;
+    padding: 0.5rem 1rem;
+  }
+}
+
+/* Responsive Images */
+.img-responsive {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Mobile Navigation Improvements */
+.mobile-nav-overlay {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Responsive Card Layouts */
+.card-responsive {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 200px;
+}
+
+@media (min-width: 768px) {
+  .card-responsive {
+    min-height: 250px;
+  }
+}
+
+/* Responsive Form Elements */
+.form-responsive {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .form-responsive {
+    gap: 1.5rem;
+  }
+}
+
+.form-input-responsive {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .form-input-responsive {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Responsive Hero Sections */
+.hero-responsive {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .hero-responsive {
+    min-height: 80vh;
+    padding: 4rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-responsive {
+    min-height: 90vh;
+    padding: 6rem 3rem;
+  }
+}
+
+/* Responsive Section Spacing */
+.section-responsive {
+  padding: 3rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .section-responsive {
+    padding: 4rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-responsive {
+    padding: 6rem 3rem;
+  }
+}
+
+/* Responsive Flexbox Utilities */
+.flex-responsive {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .flex-responsive {
+    flex-direction: row;
+    gap: 2rem;
+  }
+}
+
+.flex-responsive-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.flex-responsive-row {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+@media (max-width: 767px) {
+  .flex-responsive-row {
+    flex-direction: column;
+  }
+}
+
+/* Responsive Text Alignment */
+.text-center-mobile {
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .text-center-mobile {
+    text-align: left;
+  }
+}
+
+/* Responsive Visibility */
+.hidden-mobile {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hidden-mobile {
+    display: block;
+  }
+}
+
+.visible-mobile {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .visible-mobile {
+    display: none;
+  }
+}
+
+/* Responsive Aspect Ratios */
+.aspect-square-mobile {
+  aspect-ratio: 1 / 1;
+}
+
+@media (min-width: 768px) {
+  .aspect-square-mobile {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus Styles for Accessibility */
+*:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Reduced Motion for Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .bg-gradient-to-br {
+    background: #000000 !important;
+  }
+  
+  .text-gray-400 {
+    color: #ffffff !important;
+  }
+  
+  .border-gray-800 {
+    border-color: #ffffff !important;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .text-white {
+    color: black !important;
+  }
+  
+  .bg-gradient-to-br {
+    background: white !important;
+  }
+}
+
+/* Performance Optimizations */
+* {
+  box-sizing: border-box;
+}
+
+/* Optimize animations for performance */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fadeInUp {
+    will-change: transform, opacity;
+  }
+  
+  .animate-bounceIn {
+    will-change: transform, opacity;
+  }
+  
+  .logo-glow {
+    will-change: filter;
+  }
+  
+  .logo-pulse {
+    will-change: transform;
+  }
+  
+  .logo-float {
+    will-change: transform;
+  }
+  
+  .shoe-bounce {
+    will-change: transform;
+  }
+  
+  .text-glow {
+    will-change: text-shadow;
+  }
+  
+  .particle1,
+  .particle2,
+  .particle3 {
+    will-change: transform, opacity;
+  }
+}
+
+/* Optimize images */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Optimize scrolling */
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Optimize text rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Optimize animations with transform3d */
+.animate-fadeInUp,
+.animate-bounceIn,
+.logo-glow,
+.logo-pulse,
+.logo-float,
+.shoe-bounce,
+.text-glow,
+.particle1,
+.particle2,
+.particle3 {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Logo Animation Styles */
+.logo-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-glow {
+  animation: logoGlow 3s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.6))
+            drop-shadow(0 0 25px rgba(147, 51, 234, 0.4));
+  }
+}
+
+.logo-pulse {
+  animation: logoPulse 2s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.logo-float {
+  animation: logoFloat 4s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.shoe-bounce {
+  animation: shoeBounce 2s ease-in-out infinite;
+}
+
+@keyframes shoeBounce {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-3px) rotate(2deg);
+  }
+  75% {
+    transform: translateY(-3px) rotate(-2deg);
+  }
+}
+
+.text-glow {
+  animation: textGlow 3s ease-in-out infinite;
+}
+
+@keyframes textGlow {
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 15px rgba(59, 130, 246, 0.6),
+                 0 0 25px rgba(147, 51, 234, 0.4);
+  }
+}
+
+.particle1 {
+  animation: particle1 6s ease-in-out infinite;
+}
+
+@keyframes particle1 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.7;
+  }
+  33% {
+    transform: translate(10px, -10px) scale(1.2);
+    opacity: 1;
+  }
+  66% {
+    transform: translate(-5px, 5px) scale(0.8);
+    opacity: 0.5;
+  }
+}
+
+.particle2 {
+  animation: particle2 8s ease-in-out infinite;
+}
+
+@keyframes particle2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-15px, -15px) scale(1.3);
+    opacity: 1;
+  }
+}
+
+.particle3 {
+  animation: particle3 7s ease-in-out infinite;
+}
+
+@keyframes particle3 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translate(12px, 8px) scale(1.1);
+    opacity: 1;
+  }
+  75% {
+    transform: translate(-8px, -12px) scale(0.9);
+    opacity: 0.4;
+  }
+}
+
+/* Hover Effects */
+.logo-hover:hover .logo-glow {
+  animation: logoGlow 1.5s ease-in-out infinite;
+}
+
+.logo-hover:hover .logo-pulse {
+  animation: logoPulse 1s ease-in-out infinite;
+}
+
+.logo-hover:hover .text-glow {
+  animation: textGlow 1.5s ease-in-out infinite;
+}
+
+/* Responsive Logo Adjustments */
+@media (max-width: 640px) {
+  .logo-container {
+    transform: scale(0.9);
+  }
+  
+  .logo-text {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-container {
+    transform: scale(0.8);
+  }
+  
+  .logo-text {
+    font-size: 1rem;
+  }
 }
